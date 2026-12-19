@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class Health : MonoBehaviour
@@ -11,6 +12,10 @@ public class Health : MonoBehaviour
 
     float currentHealth;
     bool isDead = false;
+
+
+
+    [SerializeField] GameObject DeathPanel;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -20,6 +25,9 @@ public class Health : MonoBehaviour
 
         UpdateHUD();
         animator = GetComponent<Animator>();
+        DeathPanel.SetActive(false);
+
+
 
     }
     public void TakeDamage(float damage) 
@@ -55,5 +63,16 @@ public class Health : MonoBehaviour
         Debug.Log("DED");
         animator.SetBool("isDead", true);
         movement.enabled = false;
+
+        DeathPanel.SetActive(true);
+
+    }
+    public void GameRestart()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+    public void GameExit()
+    {
+        Application.Quit();
     }
 }
